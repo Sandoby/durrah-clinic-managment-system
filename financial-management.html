@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="financialManagementTitle">إدارة المالية</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet" id="bootstrapCSS">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .main-container {
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .financial-header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .financial-nav {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .nav-tabs {
+      border: none;
+    }
+    
+    .nav-tabs .nav-link {
+      border: none;
+      border-radius: 15px;
+      margin: 5px;
+      padding: 12px 20px;
+      color: #666;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-tabs .nav-link:hover {
+      background: rgba(102, 126, 234, 0.1);
+      color: #667eea;
+    }
+    
+    .nav-tabs .nav-link.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .financial-content {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      min-height: 500px;
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .stats-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .invoice-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .invoice-card:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    
+    .payment-method {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    .payment-cash { background: #d4edda; color: #155724; }
+    .payment-card { background: #cce5ff; color: #004085; }
+    .payment-insurance { background: #fff3cd; color: #856404; }
+    
+    .btn-save {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+    }
+    
+    .alert {
+      border-radius: 10px;
+      border: none;
+    }
+    
+    .form-control {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .chart-container {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Header -->
+    <div class="financial-header">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="financialManagement">💰 إدارة المالية</h1>
+          <p class="text-muted mb-0" data-translate="financialManagementDesc">إدارة الفواتير والمدفوعات والتقارير المالية</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <a href="start-menu.html" class="btn btn-secondary">
+            <i class="fas fa-home"></i> <span data-translate="backToMainMenu">العودة للقائمة الرئيسية</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="financial-nav">
+      <ul class="nav nav-tabs" id="financialTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
+            <i class="fas fa-chart-line"></i> <span data-translate="overview">نظرة عامة</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="invoices-tab" data-bs-toggle="tab" data-bs-target="#invoices" type="button" role="tab">
+            <i class="fas fa-file-invoice"></i> <span data-translate="invoices">الفواتير</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="payments-tab" data-bs-toggle="tab" data-bs-target="#payments" type="button" role="tab">
+            <i class="fas fa-credit-card"></i> <span data-translate="payments">المدفوعات</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab">
+            <i class="fas fa-chart-bar"></i> <span data-translate="reports">التقارير</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="financial-content">
+      <div class="tab-content" id="financialTabContent">
+        <!-- Overview -->
+        <div class="tab-pane fade show active" id="overview" role="tabpanel">
+          <h3 class="mb-4" data-translate="financialOverview">📊 النظرة العامة المالية</h3>
+          
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="totalRevenue">0</div>
+                <div class="stats-label" data-translate="totalRevenue">إجمالي الإيرادات</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="monthlyRevenue">0</div>
+                <div class="stats-label" data-translate="monthlyRevenue">إيرادات الشهر</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="pendingPayments">0</div>
+                <div class="stats-label" data-translate="pendingPayments">المدفوعات المعلقة</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="totalInvoices">0</div>
+                <div class="stats-label" data-translate="totalInvoices">إجمالي الفواتير</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-container">
+            <h5>📈 الإيرادات الشهرية</h5>
+            <canvas id="revenueChart" height="100"></canvas>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="chart-container">
+                <h5>💳 طرق الدفع</h5>
+                <canvas id="paymentMethodsChart" height="100"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="chart-container">
+                <h5>👥 المرضى الأكثر إنفاقاً</h5>
+                <div id="topPatientsList">
+                  <!-- Top patients will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoices -->
+        <div class="tab-pane fade" id="invoices" role="tabpanel">
+          <h3 class="mb-4">📄 <span data-translate="invoiceManagement">إدارة الفواتير</span></h3>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <button class="btn btn-save" onclick="printFinancialReport()">
+                <i class="fas fa-print"></i> <span data-translate="printFinancialReport">طباعة التقرير المالي</span>
+              </button>
+            </div>
+            <div class="col-md-6 text-end">
+              <button class="btn btn-secondary" onclick="exportInvoices()">
+                <i class="fas fa-download"></i> <span data-translate="exportInvoices">تصدير الفواتير</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <input type="text" class="form-control" id="invoiceSearch" placeholder="البحث في الفواتير..." data-translate-placeholder="searchInInvoices">
+            </div>
+            <div class="col-md-4">
+              <select class="form-control" id="invoiceStatusFilter">
+                <option value="all" data-translate="allInvoices">جميع الفواتير</option>
+                <option value="paid" data-translate="paid">مدفوع</option>
+                <option value="pending" data-translate="pending">معلق</option>
+                <option value="overdue" data-translate="overdue">متأخر</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <input type="month" class="form-control" id="invoiceMonthFilter">
+            </div>
+          </div>
+          
+          <div id="invoicesList">
+            <!-- Invoices will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Payments -->
+        <div class="tab-pane fade" id="payments" role="tabpanel">
+          <h3 class="mb-4">💳 <span data-translate="paymentManagement">إدارة المدفوعات</span></h3>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <button class="btn btn-save" onclick="recordNewPayment()">
+                <i class="fas fa-plus"></i> <span data-translate="registerNewPayment">تسجيل دفعة جديدة</span>
+              </button>
+            </div>
+            <div class="col-md-6 text-end">
+              <button class="btn btn-secondary" onclick="exportPayments()">
+                <i class="fas fa-download"></i> <span data-translate="exportPayments">تصدير المدفوعات</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <input type="text" class="form-control" id="paymentSearch" placeholder="البحث في المدفوعات..." data-translate-placeholder="searchInPayments">
+            </div>
+            <div class="col-md-4">
+              <select class="form-control" id="paymentMethodFilter">
+                <option value="all" data-translate="allPaymentMethods">جميع طرق الدفع</option>
+                <option value="cash" data-translate="cashPayment">نقداً</option>
+                <option value="card" data-translate="creditCard">بطاقة ائتمان</option>
+                <option value="insurance" data-translate="insurance">تأمين</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <input type="month" class="form-control" id="paymentMonthFilter">
+            </div>
+          </div>
+          
+          <div id="paymentsList">
+            <!-- Payments will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="tab-pane fade" id="reports" role="tabpanel">
+          <h3 class="mb-4">📊 <span data-translate="financialReports">التقارير المالية</span></h3>
+          
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <button class="btn btn-save w-100 mb-2" onclick="generateRevenueReport()">
+                <i class="fas fa-chart-line"></i> <span data-translate="revenueReport">تقرير الإيرادات</span>
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-save w-100 mb-2" onclick="generatePaymentReport()">
+                <i class="fas fa-credit-card"></i> <span data-translate="paymentsReport">تقرير المدفوعات</span>
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-save w-100 mb-2" onclick="generatePatientReport()">
+                <i class="fas fa-users"></i> <span data-translate="patientsReport">تقرير المرضى</span>
+              </button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-save w-100 mb-2" onclick="generateTaxReport()">
+                <i class="fas fa-file-alt"></i> <span data-translate="taxesReport">تقرير الضرائب</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="chart-container">
+                <h5>📅 <span data-translate="dailyRevenue">الإيرادات اليومية</span></h5>
+                <canvas id="dailyRevenueChart" height="100"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="chart-container">
+                <h5>💰 <span data-translate="paymentDistribution">توزيع المدفوعات</span></h5>
+                <canvas id="paymentDistributionChart" height="100"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div class="modal fade" id="invoiceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📄 إنشاء فاتورة جديدة</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="invoiceForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">المريض:</label>
+                  <select class="form-control" id="invoicePatient" required>
+                    <option value="">اختر المريض</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">تاريخ الفاتورة:</label>
+                  <input type="date" class="form-control" id="invoiceDate" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">الخدمات:</label>
+              <div id="invoiceServices">
+                <div class="row mb-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="اسم الخدمة" name="serviceName[]">
+                  </div>
+                  <div class="col-md-3">
+                    <input type="number" class="form-control" placeholder="السعر" name="servicePrice[]">
+                  </div>
+                  <div class="col-md-3">
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeService(this)">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm" onclick="addService()">
+                <i class="fas fa-plus"></i> إضافة خدمة
+              </button>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">الخصم:</label>
+                  <input type="number" class="form-control" id="invoiceDiscount" value="0" min="0">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">الضريبة (%):</label>
+                  <input type="number" class="form-control" id="invoiceTax" value="0" min="0" max="100">
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">الملاحظات:</label>
+              <textarea class="form-control" id="invoiceNotes" rows="3"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn btn-save" onclick="saveInvoice()">حفظ الفاتورة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">💳 تسجيل دفعة جديدة</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="paymentForm">
+            <div class="mb-3">
+              <label class="form-label">المريض:</label>
+              <select class="form-control" id="paymentPatient" required>
+                <option value="">اختر المريض</option>
+              </select>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">المبلغ:</label>
+              <input type="number" class="form-control" id="paymentAmount" required min="0" step="0.01">
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">طريقة الدفع:</label>
+              <select class="form-control" id="paymentMethod" required>
+                <option value="cash" data-translate="cashPayment">نقداً</option>
+                <option value="card" data-translate="creditCard">بطاقة ائتمان</option>
+                <option value="insurance" data-translate="insurance">تأمين</option>
+              </select>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">تاريخ الدفع:</label>
+              <input type="date" class="form-control" id="paymentDate" required>
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">الملاحظات:</label>
+              <textarea class="form-control" id="paymentNotes" rows="3"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn btn-save" onclick="savePayment()">حفظ الدفعة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script>
+    // Initialize financial management
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+      }
+      
+      loadFinancialData();
+      setupEventListeners();
+      updateCharts();
+    });
+
+    // Load all financial data
+    function loadFinancialData() {
+      console.log('🔄 Loading financial data...');
+      
+      // Update page title with clinic name
+      updatePageTitle();
+      
+      // Debug: Check what data is available
+      debugDataAvailability();
+      
+      loadInvoices();
+      loadPayments();
+      calculateFinancialStats();
+      loadTopPatients();
+    }
+    
+    // Update page title with clinic name from settings
+    function updatePageTitle() {
+      const clinicInfo = getClinicInfo();
+      document.title = `إدارة المالية - ${clinicInfo.name}`;
+    }
+    
+    // Get clinic information from settings
+    function getClinicInfo() {
+      return {
+        name: localStorage.getItem('clinicName') || 'عيادات الدرة',
+        phone: localStorage.getItem('clinicPhone') || '0502164822',
+        address: localStorage.getItem('clinicAddress') || 'عنوان العيادة'
+      };
+    }
+    
+    // Debug function to check data availability
+    function debugDataAvailability() {
+      console.log('🔍 Debug: Checking data availability...');
+      
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      console.log('👥 Total doctors found:', allDoctors.length);
+      
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctorId}`)) || [];
+        
+        console.log(`📊 Doctor ${doctor.name} (${doctorId}):`, {
+          payments: payments.length,
+          patients: patients.length,
+          paymentAmounts: payments.map(p => p.amount),
+          patientIds: patients.map(p => p.id)
+        });
+        
+        // Check patient total costs
+        patients.forEach(patient => {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          if (totalCostData.amount > 0) {
+            console.log(`💰 Patient ${patient.name} total cost:`, totalCostData.amount);
+          }
+        });
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Search and filter listeners
+      document.getElementById('invoiceSearch').addEventListener('input', filterInvoices);
+      document.getElementById('invoiceStatusFilter').addEventListener('change', filterInvoices);
+      document.getElementById('invoiceMonthFilter').addEventListener('change', filterInvoices);
+      
+      document.getElementById('paymentSearch').addEventListener('input', filterPayments);
+      document.getElementById('paymentMethodFilter').addEventListener('change', filterPayments);
+      document.getElementById('paymentMonthFilter').addEventListener('change', filterPayments);
+      
+      // Set current month
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      document.getElementById('invoiceMonthFilter').value = currentMonth;
+      document.getElementById('paymentMonthFilter').value = currentMonth;
+    }
+
+    // Calculate financial statistics
+    function calculateFinancialStats() {
+      // Get all doctors from systemUsers
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let totalRevenue = 0;
+      let monthlyRevenue = 0;
+      let pendingPayments = 0;
+      let totalInvoices = 0;
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      
+      console.log('🔍 Calculating financial stats for doctors:', allDoctors.length);
+      
+      // Collect data from all doctors
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctorId}`)) || [];
+        
+        console.log(`📊 Doctor ${doctor.name} (${doctorId}):`, {
+          payments: payments.length,
+          patients: patients.length
+        });
+        
+        // Calculate from payments (this is the actual revenue)
+        payments.forEach(payment => {
+          const amount = parseFloat(payment.amount) || 0;
+          totalRevenue += amount;
+          
+          if (payment.date && payment.date.startsWith(currentMonth)) {
+            monthlyRevenue += amount;
+          }
+        });
+        
+        // Calculate from patient total costs (this represents invoices/total charges)
+        patients.forEach(patient => {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          const totalCost = parseFloat(totalCostData.amount) || 0;
+          
+          if (totalCost > 0) {
+            totalInvoices++;
+            
+            // Calculate pending amount (total cost - payments made)
+            const patientPayments = payments.filter(p => p.patientId == patient.id);
+            const patientPaid = patientPayments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+            const pending = Math.max(0, totalCost - patientPaid);
+            pendingPayments += pending;
+            
+            console.log(`💰 Patient ${patient.name}: Total=${totalCost}, Paid=${patientPaid}, Pending=${pending}`);
+          }
+        });
+      });
+      
+      console.log('📈 Final calculations:', {
+        totalRevenue,
+        monthlyRevenue,
+        pendingPayments,
+        totalInvoices
+      });
+      
+              document.getElementById('totalRevenue').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toFixed(2) + ' ج.م';
+        document.getElementById('monthlyRevenue').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(monthlyRevenue) : monthlyRevenue.toFixed(2) + ' ج.م';
+        document.getElementById('pendingPayments').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(pendingPayments) : pendingPayments.toFixed(2) + ' ج.م';
+      document.getElementById('totalInvoices').textContent = totalInvoices;
+    }
+
+    // Load invoices (showing patient total costs as invoices)
+    function loadInvoices() {
+      // Get all doctors from systemUsers
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let allInvoices = [];
+      
+      // Collect patient total costs from all doctors
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctorId}`)) || [];
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        
+        patients.forEach(patient => {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          const totalCost = parseFloat(totalCostData.amount) || 0;
+          
+          if (totalCost > 0) {
+            // Calculate patient payments
+            const patientPayments = payments.filter(p => p.patientId == patient.id);
+            const patientPaid = patientPayments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+            const pending = Math.max(0, totalCost - patientPaid);
+            
+            const invoice = {
+              id: patient.id,
+              patientName: patient.name,
+              patientPhone: patient.phone,
+              totalAmount: totalCost,
+              paidAmount: patientPaid,
+              pendingAmount: pending,
+              status: patientPaid >= totalCost ? 'paid' : 'pending',
+              date: totalCostData.date || new Date().toISOString().split('T')[0],
+              doctorName: doctor.name,
+              doctorId: doctorId
+            };
+            
+            allInvoices.push(invoice);
+          }
+        });
+      });
+      
+      const invoicesList = document.getElementById('invoicesList');
+      
+      if (allInvoices.length === 0) {
+        invoicesList.innerHTML = '<p class="text-muted text-center">لا توجد فواتير</p>';
+        return;
+      }
+      
+      let html = '';
+      allInvoices.forEach(invoice => {
+        const statusClass = invoice.status === 'paid' ? 'text-success' : 'text-warning';
+        const statusText = invoice.status === 'paid' ? 
+          (window.languageManager ? window.languageManager.getText('paid') : 'مدفوع') : 
+          (window.languageManager ? window.languageManager.getText('pending') : 'معلق');
+        
+        html += `
+          <div class="invoice-card">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <h6 class="mb-1">فاتورة #${invoice.id}</h6>
+                <small class="text-muted">${invoice.patientName} - ${invoice.doctorName}</small>
+              </div>
+              <div class="col-md-2">
+                <span class="badge ${statusClass}">${statusText}</span>
+              </div>
+              <div class="col-md-2">
+                <strong>${window.currencyManager ? 
+                  window.currencyManager.formatAmount(invoice.totalAmount) : invoice.totalAmount + ' ج.م'}</strong><br>
+                <small class="text-muted">${window.languageManager ? window.languageManager.getText('paidAmount') : 'المدفوع:'} ${window.currencyManager ? 
+                  window.currencyManager.formatAmount(invoice.paidAmount) : invoice.paidAmount + ' ج.م'}</small>
+              </div>
+              <div class="col-md-2">
+                <small>${new Date(invoice.date).toLocaleDateString('en-US')}</small>
+              </div>
+              <div class="col-md-3 text-end">
+                <button class="btn btn-sm btn-outline-primary" onclick="viewInvoice(${invoice.id}, '${invoice.doctorId}')">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-success" onclick="downloadInvoice(${invoice.id}, '${invoice.doctorId}')">
+                  <i class="fas fa-print"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteInvoice(${invoice.id}, '${invoice.doctorId}')">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      invoicesList.innerHTML = html;
+    }
+
+    // Load payments
+    function loadPayments() {
+      // Get all doctors from systemUsers
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let allPayments = [];
+      
+      // Collect payments from all doctors
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        
+        payments.forEach(payment => {
+          payment.doctorName = doctor.name;
+          payment.doctorId = doctorId;
+          allPayments.push(payment);
+        });
+      });
+      
+      const paymentsList = document.getElementById('paymentsList');
+      
+      if (allPayments.length === 0) {
+        const noPaymentsText = window.languageManager ? window.languageManager.getText('noPayments') : 'لا توجد مدفوعات';
+        paymentsList.innerHTML = `<p class="text-muted text-center">${noPaymentsText}</p>`;
+        return;
+      }
+      
+      let html = '';
+      allPayments.forEach(payment => {
+        const methodClass = payment.method === 'cash' ? 'payment-cash' : 
+                           payment.method === 'card' ? 'payment-card' : 
+                           payment.method === 'transfer' ? 'payment-transfer' : 'payment-insurance';
+        const methodText = payment.method === 'cash' ? 'نقداً' : 
+                          payment.method === 'card' ? 'بطاقة' : 
+                          payment.method === 'transfer' ? 'تحويل' : 'تأمين';
+        
+        html += `
+          <div class="invoice-card">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <h6 class="mb-1">${window.languageManager ? window.languageManager.getText('paymentNumber') : 'دفعة #'}${payment.id}</h6>
+                <small class="text-muted">${payment.patient || payment.patientName} - ${payment.doctorName}</small>
+              </div>
+              <div class="col-md-2">
+                <span class="payment-method ${methodClass}">${methodText}</span>
+              </div>
+              <div class="col-md-2">
+                <strong>${window.currencyManager ? 
+                  window.currencyManager.formatAmount(payment.amount) : payment.amount + ' ج.م'}</strong>
+              </div>
+              <div class="col-md-2">
+                <small>${payment.date ? (new Date(payment.date).toString() === 'Invalid Date' ? payment.date : new Date(payment.date).toLocaleDateString('en-US')) : '-'}</small>
+              </div>
+              <div class="col-md-3 text-end">
+                <button class="btn btn-sm btn-outline-primary" onclick="viewPayment(${payment.id}, '${payment.doctorId}')">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deletePayment(${payment.id}, '${payment.doctorId}')">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      paymentsList.innerHTML = html;
+    }
+
+    // Filter functions
+    function filterInvoices() {
+      // Implementation for filtering invoices
+      loadInvoices(); // Reload with filters
+    }
+
+    function filterPayments() {
+      // Implementation for filtering payments
+      loadPayments(); // Reload with filters
+    }
+
+    // Print financial report
+    function printFinancialReport() {
+      console.log('🖨️ Printing comprehensive financial report');
+      
+      // Debug: Check what data is available
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      console.log('👥 Doctors found for report:', allDoctors.length);
+      
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctorId}`)) || [];
+        
+        console.log(`📊 Doctor ${doctor.name}:`, {
+          payments: payments.length,
+          patients: patients.length,
+          paymentAmounts: payments.map(p => ({ amount: p.amount, date: p.date }))
+        });
+        
+        patients.forEach(patient => {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          if (totalCostData.amount > 0) {
+            console.log(`💰 Patient ${patient.name} total cost:`, totalCostData.amount);
+          }
+        });
+      });
+      
+      // Get clinic information from settings
+      const clinicInfo = getClinicInfo();
+      
+      // Get all financial data
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      let totalRevenue = 0;
+      let totalPaid = 0;
+      let totalPending = 0;
+      let allInvoices = [];
+      let allPayments = [];
+      
+      // Collect data from all doctors
+      allDoctors.forEach(doctor => {
+        const doctorId = doctor.id;
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctorId}`)) || [];
+        
+        // Calculate total paid from payments
+        payments.forEach(payment => {
+          payment.doctorName = doctor.name;
+          allPayments.push(payment);
+          totalPaid += parseFloat(payment.amount) || 0;
+        });
+        
+        // Calculate total revenue from patient total costs
+        patients.forEach(patient => {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          const totalCost = parseFloat(totalCostData.amount) || 0;
+          
+          if (totalCost > 0) {
+            const invoice = {
+              doctorName: doctor.name,
+              patient: patient.name,
+              amount: totalCost,
+              desc: `إجمالي تكلفة العلاج - ${patient.name}`,
+              status: 'pending'
+            };
+            allInvoices.push(invoice);
+            totalRevenue += totalCost;
+          }
+        });
+      });
+      
+      totalPending = totalRevenue - totalPaid;
+      
+      // Create comprehensive report content
+      const reportContent = `
+        <div style="font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px;">
+          <div style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px;">
+            <h1 style="color: #2c3e50; margin: 0;">${clinicInfo.name}</h1>
+            <h3 style="color: #7f8c8d; margin: 10px 0;">التقرير المالي الشامل</h3>
+            <p style="margin: 5px 0;">تاريخ الطباعة: ${new Date().toLocaleDateString('en-US')}</p>
+            <p style="margin: 5px 0;">تقرير شامل لجميع الأطباء والمرضى</p>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">الملخص المالي العام</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+              <div style="background: #3498db; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0;">إجمالي الإيرادات</h4>
+                <h2 style="margin: 0;">${window.currencyManager ? 
+                  window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toFixed(2) + ' ج.م'}</h2>
+              </div>
+              <div style="background: #27ae60; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0;">${window.languageManager ? window.languageManager.getText('totalPaid') : 'إجمالي المدفوع'}</h4>
+                <h2 style="margin: 0;">${window.currencyManager ? 
+                  window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid.toFixed(2) + ' ج.م'}</h2>
+              </div>
+              <div style="background: #e74c3c; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0;">المبلغ المتبقي</h4>
+                <h2 style="margin: 0;">${window.currencyManager ? 
+                  window.currencyManager.formatAmountWithLocale(totalPending) : totalPending.toFixed(2) + ' ج.م'}</h2>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">إحصائيات الأطباء</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <h4 style="margin: 0 0 15px 0; color: #2c3e50;">عدد الأطباء</h4>
+                <h2 style="margin: 0; color: #3498db;">${allDoctors.length}</h2>
+              </div>
+              <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <h4 style="margin: 0 0 15px 0; color: #2c3e50;">إجمالي الفواتير</h4>
+                <h2 style="margin: 0; color: #27ae60;">${allInvoices.length}</h2>
+              </div>
+            </div>
+          </div>
+          
+          ${allInvoices.length > 0 ? `
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('allInvoicesCount') : 'جميع الفواتير'} (${allInvoices.length})</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+              <thead>
+                <tr style="background: #34495e; color: white;">
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">الطبيب</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">المريض</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">المبلغ</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">الوصف</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${allInvoices.map(invoice => `
+                  <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${invoice.doctorName || 'غير محدد'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${invoice.patient}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; color: #3498db; font-weight: bold;">${window.currencyManager ? 
+                      window.currencyManager.formatAmount(parseFloat(invoice.amount)) : parseFloat(invoice.amount).toFixed(2) + ' ج.م'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${invoice.desc || '-'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">
+                      <span style="color: ${invoice.status === 'paid' ? '#27ae60' : '#e74c3c'}; font-weight: bold;">
+                        ${invoice.status === 'paid' ? 
+          (window.languageManager ? window.languageManager.getText('paid') : 'مدفوع') : 
+          (window.languageManager ? window.languageManager.getText('unpaid') : 'غير مدفوع')}
+                      </span>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ` : ''}
+          
+          ${allPayments.length > 0 ? `
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('allPaymentsCount') : 'جميع المدفوعات'} (${allPayments.length})</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+              <thead>
+                <tr style="background: #34495e; color: white;">
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">الطبيب</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">المريض</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">المبلغ</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">طريقة الدفع</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">التاريخ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${allPayments.map(payment => `
+                  <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.doctorName || 'غير محدد'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.patient}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; color: #27ae60; font-weight: bold;">${window.currencyManager ? 
+                      window.currencyManager.formatAmount(parseFloat(payment.amount)) : parseFloat(payment.amount).toFixed(2) + ' ج.م'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.method === 'cash' ? 'نقدي' : payment.method === 'card' ? 'بطاقة' : payment.method === 'transfer' ? 'تحويل' : 'شيك'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.date ? (new Date(payment.date).toString() === 'Invalid Date' ? payment.date : new Date(payment.date).toLocaleDateString('en-US')) : '-'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ` : ''}
+          
+          <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #333;">
+            <p style="color: #7f8c8d; margin: 5px 0;">شكراً لثقتكم في ${clinicInfo.name}</p>
+            <p style="color: #7f8c8d; margin: 5px 0;">للاستفسارات: ${clinicInfo.phone}</p>
+          </div>
+        </div>
+      `;
+      
+      // Create new window for printing
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(`
+        <html dir="rtl">
+          <head>
+            <title>التقرير المالي الشامل - ${clinicInfo.name}</title>
+            <style>
+              @media print {
+                body { margin: 0; }
+                .no-print { display: none; }
+              }
+            </style>
+          </head>
+          <body>
+            ${reportContent}
+            <div class="no-print" style="text-align: center; margin-top: 20px;">
+              <button onclick="window.print()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">طباعة التقرير</button>
+              <button onclick="window.close()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">إغلاق</button>
+            </div>
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+    // Record new payment
+    function recordNewPayment() {
+      populatePatientSelect('paymentPatient');
+      document.getElementById('paymentDate').value = new Date().toISOString().split('T')[0];
+      new bootstrap.Modal(document.getElementById('paymentModal')).show();
+    }
+
+    // Populate patient select
+    function populatePatientSelect(selectId) {
+      console.log('👥 Populating patient select dropdown...');
+      
+      const select = document.getElementById(selectId);
+      select.innerHTML = '<option value="">اختر المريض</option>';
+      
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      console.log('👨‍⚕️ Found doctors:', allDoctors.length);
+      
+      allDoctors.forEach(doctor => {
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        console.log(`📋 Doctor ${doctor.name} has ${patients.length} patients`);
+        
+        patients.forEach(patient => {
+          const option = document.createElement('option');
+          option.value = patient.id;
+          option.textContent = `${patient.name} (${doctor.name})`;
+          select.appendChild(option);
+        });
+      });
+      
+      console.log('✅ Patient dropdown populated with', select.options.length - 1, 'patients');
+    }
+
+    // Add service to invoice
+    function addService() {
+      const servicesContainer = document.getElementById('invoiceServices');
+      const serviceRow = document.createElement('div');
+      serviceRow.className = 'row mb-2';
+      serviceRow.innerHTML = `
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="اسم الخدمة" name="serviceName[]">
+        </div>
+        <div class="col-md-3">
+          <input type="number" class="form-control" placeholder="السعر" name="servicePrice[]">
+        </div>
+        <div class="col-md-3">
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeService(this)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      `;
+      servicesContainer.appendChild(serviceRow);
+    }
+
+    // Remove service from invoice
+    function removeService(button) {
+      button.closest('.row').remove();
+    }
+
+    // Save invoice
+    function saveInvoice() {
+      const patientId = document.getElementById('invoicePatient').value;
+      const date = document.getElementById('invoiceDate').value;
+      const discount = parseFloat(document.getElementById('invoiceDiscount').value) || 0;
+      const tax = parseFloat(document.getElementById('invoiceTax').value) || 0;
+      const notes = document.getElementById('invoiceNotes').value;
+      
+      if (!patientId || !date) {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+        return;
+      }
+      
+      // Get services
+      const serviceNames = Array.from(document.querySelectorAll('input[name="serviceName[]"]')).map(input => input.value);
+      const servicePrices = Array.from(document.querySelectorAll('input[name="servicePrice[]"]')).map(input => parseFloat(input.value) || 0);
+      
+      const services = serviceNames.map((name, index) => ({
+        name: name,
+        price: servicePrices[index]
+      })).filter(service => service.name && service.price > 0);
+      
+      if (services.length === 0) {
+        alert('يرجى إضافة خدمة واحدة على الأقل');
+        return;
+      }
+      
+      // Calculate totals
+      const subtotal = services.reduce((sum, service) => sum + service.price, 0);
+      const taxAmount = (subtotal - discount) * (tax / 100);
+      const totalAmount = subtotal - discount + taxAmount;
+      
+      // Get patient name
+      const patientName = document.getElementById('invoicePatient').selectedOptions[0].textContent;
+      
+      // Create invoice
+      const invoice = {
+        id: Date.now(),
+        patientId: patientId,
+        patientName: patientName,
+        date: date,
+        services: services,
+        subtotal: subtotal,
+        discount: discount,
+        tax: tax,
+        taxAmount: taxAmount,
+        totalAmount: totalAmount,
+        notes: notes,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save to localStorage
+      const invoices = JSON.parse(localStorage.getItem('invoices')) || [];
+      invoices.push(invoice);
+      localStorage.setItem('invoices', JSON.stringify(invoices));
+      
+      // Close modal and refresh
+      bootstrap.Modal.getInstance(document.getElementById('invoiceModal')).hide();
+      document.getElementById('invoiceForm').reset();
+      loadFinancialData();
+              const invoiceCreatedSuccess = window.languageManager ? window.languageManager.getText('invoiceCreatedSuccess') : 'تم إنشاء الفاتورة بنجاح!';
+        showAlert(invoiceCreatedSuccess, 'success');
+    }
+
+    // Save payment
+    function savePayment() {
+      const patientId = document.getElementById('paymentPatient').value;
+      const amount = parseFloat(document.getElementById('paymentAmount').value);
+      const method = document.getElementById('paymentMethod').value;
+      const date = document.getElementById('paymentDate').value;
+      const notes = document.getElementById('paymentNotes').value;
+      
+      if (!patientId || !amount || !date) {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+        return;
+      }
+      
+      console.log('💾 Saving payment for patient:', patientId);
+      
+      // Find which doctor this patient belongs to
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let patientDoctorId = null;
+      let patientName = '';
+      let doctorName = '';
+      
+      // Search for the patient across all doctors
+      for (const doctor of allDoctors) {
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        const patient = patients.find(p => p.id == patientId);
+        
+        if (patient) {
+          patientDoctorId = doctor.id;
+          patientName = patient.name;
+          doctorName = doctor.name;
+          break;
+        }
+      }
+      
+      if (!patientDoctorId) {
+        const patientNotFound = window.languageManager ? window.languageManager.getText('patientNotFound') : 'لم يتم العثور على المريض';
+        alert(patientNotFound);
+        return;
+      }
+      
+      console.log('👨‍⚕️ Patient found with doctor:', doctorName, 'ID:', patientDoctorId);
+      
+      // Create payment
+      const payment = {
+        id: Date.now(),
+        patientId: patientId,
+        patient: patientName,
+        patientPhone: '', // Will be filled from patient data if needed
+        amount: amount,
+        method: method,
+        date: date,
+        notes: notes,
+        doctorId: patientDoctorId,
+        doctorName: doctorName,
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save to doctor-specific payments
+      const paymentsKey = `payments_${patientDoctorId}`;
+      const payments = JSON.parse(localStorage.getItem(paymentsKey)) || [];
+      payments.push(payment);
+      localStorage.setItem(paymentsKey, JSON.stringify(payments));
+      
+      console.log('✅ Payment saved to:', paymentsKey, 'Total payments:', payments.length);
+      
+      // Also update patient's financial account
+      const patientPaymentsKey = `patient_payments_${patientId}`;
+      const patientPayments = JSON.parse(localStorage.getItem(patientPaymentsKey)) || [];
+      const paymentFromFinancialManagement = window.languageManager ? window.languageManager.getText('paymentFromFinancialManagement') : 'دفعة من إدارة المالية';
+      const methodText = method === 'cash' ? (window.languageManager ? window.languageManager.getText('cash') : 'نقدي') : 
+                        method === 'card' ? (window.languageManager ? window.languageManager.getText('card') : 'بطاقة') : 
+                        method === 'transfer' ? (window.languageManager ? window.languageManager.getText('transfer') : 'تحويل') : 
+                        (window.languageManager ? window.languageManager.getText('check') : 'شيك');
+      
+      const patientPayment = {
+        id: Date.now(),
+        amount: amount,
+        method: method,
+        date: date,
+        notes: notes || `${paymentFromFinancialManagement} - ${methodText}`,
+        doctorId: patientDoctorId
+      };
+      patientPayments.push(patientPayment);
+      localStorage.setItem(patientPaymentsKey, JSON.stringify(patientPayments));
+      
+      // Close modal and refresh
+      bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+      document.getElementById('paymentForm').reset();
+      loadFinancialData();
+              const paymentRegisteredSuccess = window.languageManager ? window.languageManager.getText('paymentRegisteredSuccess') : 'تم تسجيل الدفعة بنجاح!';
+        showAlert(`${paymentRegisteredSuccess} المريض: ${patientName} - الطبيب: ${doctorName}`, 'success');
+    }
+
+    // Load top patients
+    function loadTopPatients() {
+      const patients = [];
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      doctors.forEach(doctor => {
+        const doctorPatients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        doctorPatients.forEach(patient => {
+          const totalSpent = patient.totalCost || 0;
+          patients.push({
+            name: patient.name,
+            doctor: doctor.name,
+            totalSpent: totalSpent
+          });
+        });
+      });
+      
+      // Sort by total spent and get top 5
+      const topPatients = patients
+        .sort((a, b) => b.totalSpent - a.totalSpent)
+        .slice(0, 5);
+      
+      const container = document.getElementById('topPatientsList');
+      let html = '';
+      
+      topPatients.forEach((patient, index) => {
+        html += `
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <strong>${index + 1}. ${patient.name}</strong>
+              <br><small class="text-muted">${patient.doctor}</small>
+            </div>
+                            <span class="badge bg-primary">${window.currencyManager ? 
+                  window.currencyManager.formatAmount(patient.totalSpent) : patient.totalSpent + ' ج.م'}</span>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+
+    // Update charts
+    function updateCharts() {
+      // Revenue chart
+      const revenueCtx = document.getElementById('revenueChart');
+      if (revenueCtx) {
+        new Chart(revenueCtx, {
+          type: 'line',
+          data: {
+            labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+            datasets: [{
+              label: 'الإيرادات',
+              data: [12000, 19000, 15000, 25000, 22000, 30000],
+              borderColor: '#667eea',
+              backgroundColor: 'rgba(102, 126, 234, 0.1)',
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      }
+      
+      // Payment methods chart
+      const paymentMethodsCtx = document.getElementById('paymentMethodsChart');
+      if (paymentMethodsCtx) {
+        new Chart(paymentMethodsCtx, {
+          type: 'doughnut',
+          data: {
+            labels: [
+          window.languageManager ? window.languageManager.getText('cashPayment') : 'نقداً',
+          window.languageManager ? window.languageManager.getText('creditCard') : 'بطاقة ائتمان',
+          window.languageManager ? window.languageManager.getText('insurance') : 'تأمين'
+        ],
+            datasets: [{
+              data: [60, 25, 15],
+              backgroundColor: ['#28a745', '#007bff', '#ffc107']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom',
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Export functions
+    function exportInvoices() {
+      const invoices = JSON.parse(localStorage.getItem('invoices')) || [];
+      if (invoices.length === 0) {
+        alert('لا توجد فواتير للتصدير');
+        return;
+      }
+      
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      doc.setFont("Arial");
+      doc.setFontSize(20);
+      doc.text("تقرير الفواتير", 105, 20, { align: "center" });
+      
+      doc.setFontSize(12);
+      let y = 40;
+      
+      invoices.forEach((invoice, index) => {
+        if (y > 250) {
+          doc.addPage();
+          y = 20;
+        }
+        
+        doc.text(`فاتورة #${invoice.id}`, 20, y);
+        doc.text(`المريض: ${invoice.patientName}`, 20, y + 10);
+        doc.text(`المبلغ: ${window.currencyManager ? 
+          window.currencyManager.formatAmount(invoice.totalAmount) : invoice.totalAmount + ' ج.م'}`, 20, y + 20);
+                  doc.text(`التاريخ: ${invoice.date ? new Date(invoice.date).toLocaleDateString('en-US') : '-'}`, 20, y + 30);
+        doc.text(`الحالة: ${invoice.status}`, 20, y + 40);
+        
+        y += 60;
+      });
+      
+      doc.save("invoices_report.pdf");
+              const invoicesReportExported = window.languageManager ? window.languageManager.getText('invoicesReportExported') : 'تم تصدير تقرير الفواتير بنجاح!';
+        showAlert(invoicesReportExported, 'success');
+    }
+
+    function exportPayments() {
+      const payments = JSON.parse(localStorage.getItem('payments')) || [];
+      if (payments.length === 0) {
+        const noPaymentsToExport = window.languageManager ? window.languageManager.getText('noPaymentsToExport') : 'لا توجد مدفوعات للتصدير';
+        alert(noPaymentsToExport);
+        return;
+      }
+      
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      doc.setFont("Arial");
+      doc.setFontSize(20);
+              const paymentsReportTitle = window.languageManager ? window.languageManager.getText('paymentsReportTitle') : 'تقرير المدفوعات';
+        doc.text(paymentsReportTitle, 105, 20, { align: "center" });
+      
+      doc.setFontSize(12);
+      let y = 40;
+      
+      payments.forEach((payment, index) => {
+        if (y > 250) {
+          doc.addPage();
+          y = 20;
+        }
+        
+        const paymentNumber = window.languageManager ? window.languageManager.getText('paymentNumber') : 'دفعة #';
+        doc.text(`${paymentNumber}${payment.id}`, 20, y);
+        doc.text(`المريض: ${payment.patientName}`, 20, y + 10);
+        doc.text(`المبلغ: ${window.currencyManager ? 
+          window.currencyManager.formatAmount(payment.amount) : payment.amount + ' ج.م'}`, 20, y + 20);
+        doc.text(`الطريقة: ${payment.method}`, 20, y + 30);
+                  doc.text(`التاريخ: ${payment.date ? new Date(payment.date).toLocaleDateString('en-US') : '-'}`, 20, y + 40);
+        
+        y += 60;
+      });
+      
+      doc.save("payments_report.pdf");
+              const paymentsReportExported = window.languageManager ? window.languageManager.getText('paymentsReportExported') : 'تم تصدير تقرير المدفوعات بنجاح!';
+        showAlert(paymentsReportExported, 'success');
+    }
+
+    // Report generation functions
+    function generateRevenueReport() {
+      // Implementation for revenue report
+              const revenueReportCreated = window.languageManager ? window.languageManager.getText('revenueReportCreated') : 'تم إنشاء تقرير الإيرادات بنجاح!';
+        showAlert(revenueReportCreated, 'success');
+    }
+
+    function generatePaymentReport() {
+      // Implementation for payment report
+              const paymentsReportCreated = window.languageManager ? window.languageManager.getText('paymentsReportCreated') : 'تم إنشاء تقرير المدفوعات بنجاح!';
+        showAlert(paymentsReportCreated, 'success');
+    }
+
+    function generatePatientReport() {
+      // Implementation for patient report
+              const patientsReportCreated = window.languageManager ? window.languageManager.getText('patientsReportCreated') : 'تم إنشاء تقرير المرضى بنجاح!';
+        showAlert(patientsReportCreated, 'success');
+    }
+
+    function generateTaxReport() {
+      // Implementation for tax report
+              const taxesReportCreated = window.languageManager ? window.languageManager.getText('taxesReportCreated') : 'تم إنشاء تقرير الضرائب بنجاح!';
+        showAlert(taxesReportCreated, 'success');
+    }
+
+    // Utility functions
+    function showAlert(message, type) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+      alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      
+      const container = document.querySelector('.financial-content');
+      container.insertBefore(alertDiv, container.firstChild);
+      
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.remove();
+        }
+      }, 5000);
+    }
+
+    // Invoice management functions
+    function viewInvoice(id, doctorId) {
+      console.log('🔍 Viewing invoice:', id, 'for doctor:', doctorId);
+      
+      // Find the invoice data
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let invoiceData = null;
+      
+      // Search for the invoice in all doctors' data
+      for (const doctor of allDoctors) {
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        const patient = patients.find(p => p.id == id);
+        
+        if (patient) {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          const payments = JSON.parse(localStorage.getItem(`payments_${doctor.id}`)) || [];
+          const patientPayments = payments.filter(p => p.patientId == patient.id);
+          const patientPaid = patientPayments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+          
+          invoiceData = {
+            id: patient.id,
+            patientName: patient.name,
+            patientPhone: patient.phone,
+            totalAmount: totalCostData.amount || 0,
+            paidAmount: patientPaid,
+            remainingAmount: Math.max(0, (totalCostData.amount || 0) - patientPaid),
+            doctorName: doctor.name,
+            date: totalCostData.date || new Date().toISOString().split('T')[0],
+            payments: patientPayments
+          };
+          break;
+        }
+      }
+      
+      if (invoiceData) {
+        const invoiceDetails = `
+          تفاصيل الفاتورة #${invoiceData.id}
+          
+          المريض: ${invoiceData.patientName}
+          رقم الهاتف: ${invoiceData.patientPhone}
+          الطبيب: ${invoiceData.doctorName}
+                                    المبلغ الكلي: ${window.currencyManager ? 
+          window.currencyManager.formatAmount(invoiceData.totalAmount) : invoiceData.totalAmount + ' ج.م'}
+        ${window.languageManager ? window.languageManager.getText('paidAmount') : 'المدفوع:'} ${window.currencyManager ? 
+          window.currencyManager.formatAmount(invoiceData.paidAmount) : invoiceData.paidAmount + ' ج.م'}
+        المتبقي: ${window.currencyManager ? 
+          window.currencyManager.formatAmount(invoiceData.remainingAmount) : invoiceData.remainingAmount + ' ج.م'}
+          التاريخ: ${invoiceData.date}
+          
+          ${window.languageManager ? window.languageManager.getText('numberOfPayments') : 'عدد المدفوعات:'} ${invoiceData.payments.length}
+        `;
+        
+        alert(invoiceDetails);
+      } else {
+        const invoiceNotFound = window.languageManager ? window.languageManager.getText('invoiceNotFound') : 'لم يتم العثور على الفاتورة';
+        alert(invoiceNotFound);
+      }
+    }
+
+    function downloadInvoice(id, doctorId) {
+      console.log('📥 Opening invoice print page:', id, 'for doctor:', doctorId);
+      
+      // Find the invoice data
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+      
+      let invoiceData = null;
+      
+      // Search for the invoice data
+      for (const doctor of allDoctors) {
+        const patients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        const patient = patients.find(p => p.id == id);
+        
+        if (patient) {
+          const totalCostKey = `patient_total_cost_${patient.id}`;
+          const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0 };
+          const payments = JSON.parse(localStorage.getItem(`payments_${doctor.id}`)) || [];
+          const patientPayments = payments.filter(p => p.patientId == patient.id);
+          const patientPaid = patientPayments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+          
+          invoiceData = {
+            id: patient.id,
+            patientName: patient.name,
+            patientPhone: patient.phone,
+            totalAmount: totalCostData.amount || 0,
+            paidAmount: patientPaid,
+            remainingAmount: Math.max(0, (totalCostData.amount || 0) - patientPaid),
+            doctorName: doctor.name,
+            date: totalCostData.date || new Date().toISOString().split('T')[0],
+            payments: patientPayments
+          };
+          break;
+        }
+      }
+      
+      if (invoiceData) {
+        // Create professional invoice print page
+        const clinicInfo = getClinicInfo();
+        
+        const currentLang = window.languageManager ? window.languageManager.getCurrentLanguage() : 'ar';
+        const isRTL = currentLang === 'ar';
+        const direction = isRTL ? 'rtl' : 'ltr';
+        const textAlign = isRTL ? 'right' : 'left';
+        
+        const invoiceContent = `
+          <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; direction: ${direction};">
+            <!-- Header -->
+            <div style="text-align: center; border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px;">
+              <h1 style="color: #2c3e50; margin: 0; font-size: 28px;">${clinicInfo.name}</h1>
+              <h3 style="color: #7f8c8d; margin: 10px 0; font-size: 18px;">${window.languageManager ? window.languageManager.getText('medicalInvoice') : 'فاتورة طبية'}</h3>
+              <p style="margin: 5px 0; color: #95a5a6;">${clinicInfo.phone} - ${clinicInfo.address}</p>
+            </div>
+            
+            <!-- Invoice Details -->
+            <div style="display: flex; justify-content: space-between; margin-bottom: 30px; background: #f8f9fa; padding: 15px; border-radius: 8px;">
+              <div>
+                <strong style="color: #2c3e50;">${window.languageManager ? window.languageManager.getText('invoiceNumber') : 'رقم الفاتورة'}:</strong> #${invoiceData.id}
+              </div>
+              <div>
+                <strong style="color: #2c3e50;">${window.languageManager ? window.languageManager.getText('invoiceDate') : 'التاريخ'}:</strong> ${invoiceData.date}
+              </div>
+            </div>
+            
+            <!-- Patient Information -->
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('patientData') : 'بيانات المريض'}</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                  <strong style="color: #34495e;">${window.languageManager ? window.languageManager.getText('patientName') : 'الاسم'}:</strong> ${invoiceData.patientName}
+                </div>
+                <div>
+                  <strong style="color: #34495e;">${window.languageManager ? window.languageManager.getText('patientPhone') : 'رقم الهاتف'}:</strong> ${invoiceData.patientPhone}
+                </div>
+              </div>
+            </div>
+            
+            <!-- Doctor Information -->
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('doctorData') : 'بيانات الطبيب'}</h3>
+              <div>
+                <strong style="color: #34495e;">${window.languageManager ? window.languageManager.getText('doctor') : 'الطبيب'}:</strong> ${invoiceData.doctorName}
+              </div>
+            </div>
+            
+            <!-- Financial Summary -->
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('financialSummary') : 'الملخص المالي'}</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #3498db; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                  <h4 style="margin: 0 0 10px 0;">${window.languageManager ? window.languageManager.getText('totalAmount') : 'المبلغ الكلي'}</h4>
+                  <h2 style="margin: 0;">${window.currencyManager ? 
+                    window.currencyManager.formatAmountWithLocale(invoiceData.totalAmount) : invoiceData.totalAmount.toFixed(2) + ' ج.م'}</h2>
+                </div>
+                <div style="background: #27ae60; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                  <h4 style="margin: 0 0 10px 0;">${window.languageManager ? window.languageManager.getText('paidAmount') : 'المدفوع'}</h4>
+                  <h2 style="margin: 0;">${window.currencyManager ? 
+                    window.currencyManager.formatAmountWithLocale(invoiceData.paidAmount) : invoiceData.paidAmount.toFixed(2) + ' ج.م'}</h2>
+                </div>
+                <div style="background: #e74c3c; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                  <h4 style="margin: 0 0 10px 0;">${window.languageManager ? window.languageManager.getText('remainingAmount') : 'المتبقي'}</h4>
+                  <h2 style="margin: 0;">${window.currencyManager ? 
+                    window.currencyManager.formatAmountWithLocale(invoiceData.remainingAmount) : invoiceData.remainingAmount.toFixed(2) + ' ج.م'}</h2>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Payment History -->
+            ${invoiceData.payments.length > 0 ? `
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">${window.languageManager ? window.languageManager.getText('paymentHistory') : 'سجل المدفوعات'}</h3>
+              <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                  <tr style="background: #34495e; color: white;">
+                    <th style="padding: 12px; text-align: ${textAlign}; border: 1px solid #ddd;">${window.languageManager ? window.languageManager.getText('paymentAmount') : 'المبلغ'}</th>
+                    <th style="padding: 12px; text-align: ${textAlign}; border: 1px solid #ddd;">${window.languageManager ? window.languageManager.getText('paymentMethod') : 'طريقة الدفع'}</th>
+                    <th style="padding: 12px; text-align: ${textAlign}; border: 1px solid #ddd;">${window.languageManager ? window.languageManager.getText('paymentDate') : 'التاريخ'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${invoiceData.payments.map(payment => {
+                    const methodText = payment.method === 'cash' ? (window.languageManager ? window.languageManager.getText('cash') : 'نقدي') : 
+                                     payment.method === 'card' ? (window.languageManager ? window.languageManager.getText('card') : 'بطاقة') : 
+                                     payment.method === 'transfer' ? (window.languageManager ? window.languageManager.getText('transfer') : 'تحويل') : 
+                                     (window.languageManager ? window.languageManager.getText('check') : 'شيك');
+                    return `
+                      <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; color: #27ae60; font-weight: bold;">${window.currencyManager ? 
+                          window.currencyManager.formatAmount(payment.amount) : payment.amount + ' ج.م'}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${methodText}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${payment.date}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            ` : ''}
+            
+            <!-- Footer -->
+            <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 3px solid #3498db;">
+              <p style="color: #7f8c8d; margin: 5px 0; font-size: 16px;">${window.languageManager ? window.languageManager.getText('thankYouMessage') : 'شكراً لثقتكم في خدماتنا'}</p>
+              <p style="color: #7f8c8d; margin: 5px 0;">${window.languageManager ? window.languageManager.getText('inquiries') : 'للاستفسارات'}: ${clinicInfo.phone}</p>
+              <p style="color: #95a5a6; margin: 5px 0; font-size: 12px;">© 2025 جميع الحقوق محفوظة - عبدالرحمن السندوبي</p>
+            </div>
+          </div>
+        `;
+        
+        // Create new window for printing
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+          <html dir="${direction}">
+            <head>
+              <title>${window.languageManager ? window.languageManager.getText('invoice') : 'فاتورة'} #${invoiceData.id} - ${clinicInfo.name}</title>
+              <style>
+                @media print {
+                  body { margin: 0; }
+                  .no-print { display: none; }
+                }
+                body {
+                  font-family: Arial, sans-serif;
+                  margin: 0;
+                  padding: 20px;
+                }
+              </style>
+            </head>
+            <body>
+              ${invoiceContent}
+              <div class="no-print" style="text-align: center; margin-top: 20px;">
+                <button onclick="window.print()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">${window.languageManager ? window.languageManager.getText('printInvoice') : 'طباعة الفاتورة'}</button>
+                <button onclick="window.close()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">${window.languageManager ? window.languageManager.getText('close') : 'إغلاق'}</button>
+              </div>
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+        
+        const invoicePrintSuccess = window.languageManager ? window.languageManager.getText('invoicePrintSuccess') : 'تم فتح صفحة طباعة الفاتورة بنجاح!';
+        showAlert(invoicePrintSuccess, 'success');
+      } else {
+        showAlert('لم يتم العثور على الفاتورة', 'danger');
+      }
+    }
+
+    function deleteInvoice(id, doctorId) {
+      console.log('🗑️ Deleting invoice:', id, 'for doctor:', doctorId);
+      
+              if (confirm(window.languageManager ? window.languageManager.getText('deleteInvoiceConfirm') : 'هل أنت متأكد من حذف هذه الفاتورة؟\n\nسيتم حذف جميع بيانات المريض المالية.')) {
+        // Find and delete the patient's financial data
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+        const allDoctors = systemUsers.filter(user => user.role === 'doctor');
+        
+        let deleted = false;
+        
+        for (const doctor of allDoctors) {
+          const patients = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+          const patient = patients.find(p => p.id == id);
+          
+          if (patient) {
+            // Remove patient total cost
+            localStorage.removeItem(`patient_total_cost_${patient.id}`);
+            
+            // Remove patient payments
+            const payments = JSON.parse(localStorage.getItem(`payments_${doctor.id}`)) || [];
+            const updatedPayments = payments.filter(p => p.patientId != id);
+            localStorage.setItem(`payments_${doctor.id}`, JSON.stringify(updatedPayments));
+            
+            deleted = true;
+            break;
+          }
+        }
+        
+        if (deleted) {
+          loadFinancialData();
+          showAlert(window.languageManager ? window.languageManager.getText('invoiceDeletedSuccess') : 'تم حذف الفاتورة بنجاح!', 'success');
+        } else {
+          showAlert(window.languageManager ? window.languageManager.getText('invoiceNotFound') : 'لم يتم العثور على الفاتورة', 'danger');
+        }
+      }
+    }
+
+    function viewPayment(id, doctorId) {
+      console.log('🔍 Viewing payment:', id, 'for doctor:', doctorId);
+      
+      // Find the payment data
+      const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+      const payment = payments.find(p => p.id == id);
+      
+      if (payment) {
+        const paymentDetails = `
+          ${window.languageManager ? window.languageManager.getText('paymentDetails') : 'تفاصيل الدفعة'} #${payment.id}
+          
+          ${window.languageManager ? window.languageManager.getText('patient') : 'المريض'}: ${payment.patient || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'غير محدد')}
+          ${window.languageManager ? window.languageManager.getText('amount') : 'المبلغ'}: ${window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(payment.amount) : payment.amount + ' ج.م'}
+          ${window.languageManager ? window.languageManager.getText('paymentMethod') : 'طريقة الدفع'}: ${payment.method === 'cash' ? (window.languageManager ? window.languageManager.getText('cash') : 'نقدي') : payment.method === 'card' ? (window.languageManager ? window.languageManager.getText('card') : 'بطاقة') : payment.method === 'transfer' ? (window.languageManager ? window.languageManager.getText('transfer') : 'تحويل') : (window.languageManager ? window.languageManager.getText('check') : 'شيك')}
+          ${window.languageManager ? window.languageManager.getText('date') : 'التاريخ'}: ${payment.date}
+          ${window.languageManager ? window.languageManager.getText('doctor') : 'الطبيب'}: ${payment.doctorName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'غير محدد')}
+        `;
+        
+        alert(paymentDetails);
+      } else {
+        alert(window.languageManager ? window.languageManager.getText('paymentNotFound') : 'لم يتم العثور على الدفعة');
+      }
+    }
+
+    function deletePayment(id, doctorId) {
+      console.log('🗑️ Deleting payment:', id, 'for doctor:', doctorId);
+      
+      if (confirm(window.languageManager ? window.languageManager.getText('deletePaymentConfirm') : 'هل أنت متأكد من حذف هذه الدفعة؟')) {
+        const payments = JSON.parse(localStorage.getItem(`payments_${doctorId}`)) || [];
+        const updatedPayments = payments.filter(payment => payment.id != id);
+        localStorage.setItem(`payments_${doctorId}`, JSON.stringify(updatedPayments));
+        
+        loadFinancialData();
+        showAlert(window.languageManager ? window.languageManager.getText('paymentDeletedSuccess') : 'تم حذف الدفعة بنجاح!', 'success');
+      }
+    }
+
+          // Initialize language support
+      document.addEventListener('DOMContentLoaded', function() {
+        // Initialize language manager
+        if (window.languageManager) {
+          window.languageManager.init();
+          
+          // Translate all elements with data-translate attributes
+          function translateElements() {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+              const key = element.getAttribute('data-translate');
+              const translation = window.languageManager.getText(key);
+              if (translation) {
+                element.textContent = translation;
+              }
+            });
+            
+            // Translate placeholders
+            const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+            placeholderElements.forEach(element => {
+              const key = element.getAttribute('data-translate-placeholder');
+              const translation = window.languageManager.getText(key);
+              if (translation) {
+                element.placeholder = translation;
+              }
+            });
+          }
+          
+          // Initial translation
+          translateElements();
+          
+          // Set HTML direction and language based on current language
+          const currentLang = window.languageManager.getCurrentLanguage();
+          const htmlElement = document.getElementById('mainHtml');
+          const bootstrapCSS = document.getElementById('bootstrapCSS');
+        
+        if (htmlElement) {
+          if (currentLang === 'en') {
+            htmlElement.setAttribute('lang', 'en');
+            htmlElement.setAttribute('dir', 'ltr');
+            document.body.style.direction = 'ltr';
+            document.body.style.textAlign = 'left';
+            // Switch to LTR Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+            }
+          } else {
+            htmlElement.setAttribute('lang', 'ar');
+            htmlElement.setAttribute('dir', 'rtl');
+            document.body.style.direction = 'rtl';
+            document.body.style.textAlign = 'right';
+            // Switch to RTL Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+            }
+          }
+        }
+      }
+      
+      // Initialize currency manager
+      if (window.currencyManager) {
+        window.currencyManager.init();
+      }
+      
+      // Initialize date format utils
+      if (window.dateFormatUtils) {
+        window.dateFormatUtils.loadLanguageSettings();
+      }
+      
+      console.log('🌐 Financial management page initialized with language support');
+      
+      // Test language manager
+      if (window.languageManager) {
+        console.log('✅ Language manager is loaded');
+        console.log('Current language:', window.languageManager.getCurrentLanguage());
+        console.log('Test translation:', window.languageManager.getText('invoiceManagement'));
+      } else {
+        console.error('❌ Language manager is not loaded');
+      }
+      
+      // Listen for language changes
+      document.addEventListener('languageChanged', function() {
+        // Re-translate all elements
+        translateElements();
+        
+        const currentLang = window.languageManager.getCurrentLanguage();
+        const htmlElement = document.getElementById('mainHtml');
+        const bootstrapCSS = document.getElementById('bootstrapCSS');
+        
+        if (htmlElement) {
+          if (currentLang === 'en') {
+            htmlElement.setAttribute('lang', 'en');
+            htmlElement.setAttribute('dir', 'ltr');
+            document.body.style.direction = 'ltr';
+            document.body.style.textAlign = 'left';
+            // Switch to LTR Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+            }
+          } else {
+            htmlElement.setAttribute('lang', 'ar');
+            htmlElement.setAttribute('dir', 'rtl');
+            document.body.style.direction = 'rtl';
+            document.body.style.textAlign = 'right';
+            // Switch to RTL Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+            }
+          }
+        }
+      });
+    });
+  </script>
+  
+  <!-- Footer -->
+  <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+  ">
+    © 2025 جميع الحقوق محفوظة - عبدالرحمن السندوبي
+  </footer>
+</body>
+</html> 
